@@ -1,7 +1,7 @@
 Overview and usage instructions
 ===============================
 
-This document describes the structure of the VOT evaluation kit (also called the VOT toolkit) code and its basic usage. Note that in order to perform an evaluation you must have your tracker adapted to behave in a specified way that is described in the [[Integration|integration]] document. For a detailed overview of the structure check out to [[Internals|internals]] document.
+This document describes the structure of the VOT evaluation kit (also called the VOT toolkit) code and its basic usage. Note that in order to perform an evaluation you must have your tracker adapted to behave in a specified way that is described in the [[Integration|integration]] document. For a detailed overview of the structure check out the [[Internals|internals]] document.
 
 Terminology
 -----------
@@ -77,3 +77,5 @@ There are several non-essential parameters available that can be set in the `con
 * `debug` sets the debug output option (disabled by default). Using this option it is possible to get additional information regarding the progress of the evaluation, however, its usage is mainly indented for development purposes.
 * `cache` sets the result caching (enabled by default). By disabling this option all the results are generated every time the evaluation is run instead of preserving results for trials that were already successfully executed.
 * `pack` sets the result packaging (enabled by default). If enabled, the results of the evaluation are packed into a ZIP archive at the end of the evaluation. This file is ready to be submitted to the VOT on-line result repository.
+
+

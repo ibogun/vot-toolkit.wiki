@@ -1,5 +1,6 @@
-Introduction
-------------
+Tracker integration
+===================
+
 This file describes the process of tracker integration into the VOT toolkit evaluation environment. When designing the integration interface the main goal was that the adaptation of a tracker should be as simple as possible for as many programming languages and operating systems as possible and that the separation between the evaluation logic and the tracker should be very clear.
 
 With the current version of the toolkit there are now two ways of integrating a tracker to the VOT toolkit evaluation environment. There is the old way of communication using files and the new way of using the [TraX protocol](https://github.com/lukacu/trax/). The recommended and default way of integration with 2014 challenge is the TraX protocol, however, it requires some extra work. The benefit is faster execution of experiments and more flexibility.
@@ -37,7 +38,7 @@ Every time the tracker is run, the toolkit generates a new temporary directory a
 
 Note that each line corresponds to a single frame and only a single bounding box should be outputted by the tracker per each frame. Please not that the tracker is required to produce the bounding box for each frame and it is up to tracker to decide how to predict that frame in case it does not detect any target. The most naive output in such situation, for example, would be setting the bounding box to the size of the entire image with its center corresponding to the center of the image.
 
-For trackers that are compiled into a binary executable form languages, such as C or C++ the integration is simple. The tracker should be able to read and write text files as described in the previous section. Several examples of such trackers are provided with the VOT toolkit with utility functions that can be copied to ones code to ease the adaptation process. 
+For trackers that are compiled into a binary executable form languages, such as C or C++ the integration is simple. The tracker should be able to read and write text files as described in the previous section. Several examples of such trackers are provided with the VOT toolkit (in the `tracker/examples` directory together with some utility code that can be copied to ones code to ease the adaptation process. 
 
 Tracker identifier and configuration file
 -----------------------------------------
@@ -84,7 +85,7 @@ To make the tracker evaluation fair we list several rules that you should be awa
 
 * _Stochastic processes_ - Many trackers use pseudo-random sampling at certain parts of the algorithm. To properly evaluate such trackers the random seed should not be fixed to a certain value. The best way to ensure this is to initialize seed with a different value every time, for example using current time. In C this is done by calling `srandom(time(NULL))` at the beginning of the program, while one way of doing this in Matlab is by calling:
 
-	RandStream.setGlobalStream(RandStream('mt19937ar', 'Seed', sum(clock)));
+		RandStream.setGlobalStream(RandStream('mt19937ar', 'Seed', sum(clock)));
 
 * _Image stream_ - The tracking scenario specifies input images as a stream. Therefore the tracker should always only access images in the specified order and not skip ahead. 
 * _Tracker parameters_ - The tracker is supposed to be executed with the same set of parameters on all the sequences. Any effort to determine the parameter values that were pre-tuned to a specific challenge sequence from the given images is prohibited.
@@ -98,3 +99,5 @@ Testing integration
 It is not recommended to immediately run the entire evaluation without testing the integration on a simpler task. For this the toolkit provides the `vot_test` function that provides an interactive environment for testing your tracker on various sequences.
 
 Using this environment you can verify the correct interpretation of input and output data (at the moment the interactive visualization only works in Matlab) as well as estimate the entire evaluation time based on several runs of the tracker on various sequences (run the tracker on several sequences, then select the option to display required estimate).
+
+
