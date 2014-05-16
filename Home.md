@@ -19,32 +19,32 @@ For better understanding we begin with a definition of important terms:
 * _Evaluation_ - Performing a set of experiments on a specific tracker.
 * _Region overlap_ - Overlap distance between two regions.
 
-Set up the toolkit
-------------------
-
-A quick way to get the VOT evaluation up and running requires the steps below. The more comprehensive steps are also described in details in the following subsections.
-
- 1. Make sure that you have all the prerequisites ant that your MEX build environment is set up.
- 2. Download the toolkit code and place it to an empty _toolkit directory_. Add at least the root directory of the toolkit to the Matlab/Octave search path.
- 3. Compile one of the sample trackers in the `examples` subdirectory of the toolkit (in the case of the Matlab example no compilation is necessary).
- 4. Create a _working directory_ by creating a directory, moving to it in Matlab/Octave shell and executing `vot_initialize`. A working directory is a directory where the toolkit stores sequences, results and cached data.
- 5. Configure the workspace by configuring the generated files in working directory. Configure your tracker by setting the generated tracker configuration file.
- 6. Test the tracker integration by executing `run_test` script. The first time that the you initialize the environment the script will take a while to execute because it will download the sequence data and compile the native functions.
- 7. Run the evaluation by executing `run_experiments`.
-
-Downloading
------------
-
-A snapshot of the toolkit code is available at the VOT website, however, it can also be downloaded from the [official Github repository](https://github.com/vicoslab/vot-toolkit/), where the toolkit is being collaboratively developed.
-
-By default the sequences are automatically downloaded by the toolkit, however, if you have to manually retrieve them check the link to the bundle on the VOT challenge website.
-
 Platform support
 ----------------
 
 The toolkit is written in a pure Matlab language with a strong emphasis on Octave compatibility as well as support for multiple versions of Matlab (at the moment it was tested with versions from 2011 to 2013).
 
 The code should work on Windows, Linux and OSX, however, it is hard to verify this on all versions and system configurations. If you therefore find that there are some issues on your computer setup, submit a bug report at [Github](https://github.com/vicoslab/vot-toolkit/issues/new) as soon as possible.
+
+Downloading resources
+---------------------
+
+A snapshot of the toolkit code is available at the VOT website, however, it can also be downloaded from the [official Github repository](https://github.com/vicoslab/vot-toolkit/), where the toolkit is being collaboratively developed.
+
+By default the sequences are automatically downloaded by the toolkit, however, if you have to manually retrieve them check the link to the bundle on the VOT challenge website.
+
+Set up the toolkit
+------------------
+
+A quick way to get the VOT evaluation up and running requires the steps below. The more comprehensive steps are also described in details in the following subsections.
+
+ 1. Make sure that you have all the prerequisites (e.g. Matlab or Octave) and that your MEX build environment is set up.
+ 2. Download the toolkit code and place it to an empty _toolkit directory_. Add at least the root directory of the toolkit to the Matlab/Octave search path.
+ 3. Compile one of the sample trackers in the `tracker/examples` subdirectory of the toolkit (in the case of the Matlab example no compilation is necessary).
+ 4. Create a _working directory_ by creating a directory, moving to it in Matlab/Octave shell and executing `vot_initialize`. A working directory is a directory where the toolkit stores the sequences, results and cached data.
+ 5. Configure the workspace by configuring the generated files in working directory (e.g. the `configuration.m` file). Configure your tracker by setting the generated tracker configuration file. For more information about that check the [[Integration|integration]] document.
+ 6. Test the tracker integration by executing `run_test` script. The first time that the you initialize the environment the script will take a while to execute because it will download the sequence data and compile the native functions.
+ 7. Run the evaluation by executing `run_experiments`.
 
 Perform tracker evaluation
 --------------------------
