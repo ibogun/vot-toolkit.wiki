@@ -10,7 +10,7 @@ For better understanding we begin with a definition of important terms:
 
 * _Tracker_ - An executable or a script containing a tracking algorithm that is evaluated. 
 * _Sequence_ - A single sequence of images with manually annotated ground-truth positions of the object used for evaluation.
-* _Annotation_ - Manual or automatic description of visual position of the object. In the current toolkit the only type of supported annotation is a bounding-box, described as a series of four values denoting the left-top corner of the rectangle as well as its width and height.
+* _Annotation_ - Manual or automatic description of visual position of the object.
 * _Trajectory_ - A sequence of annotations that describes the motion of the object in the sequence. In the toolkit it is saved to a file in a text format.
 * _Tracker run_ - A single execution of a tracker on an entire sequence or its subset.
 * _Trial_ - If a tracker fails during tracking it is reinitialized after the first point of failure.
