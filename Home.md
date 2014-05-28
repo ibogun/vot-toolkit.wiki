@@ -49,14 +49,22 @@ A quick way to get the VOT evaluation up and running requires the steps below. T
 Perform tracker evaluation
 --------------------------
 
-The entire evaluation is currently performed by executing the generated `run_experiments` script in Matlab or Octave. This script performs all the experiments, collects and analyzes result data and creates a result package that is ready for submission.
+The entire evaluation is currently performed by executing the generated `run_experiments` script in Matlab or Octave. This script performs all the experiments, collects and analyses result data and creates a result package that is ready for submission.
 
 The time required for the evaluation depends on the speed of your tracker. Because of the rigorous testing methodology the entire evaluation can take up to several days. For a more detailed explanation of the testing procedure consult the [[Internals|internals]] guide.
+
+
+Perform result analysis
+-----------------------
+The toolkit supports generation of various reports. An example of such report can be found in a generated `run_analysis` script, however, there are few things that you have to take into account before running the analysis:
+
+ * Ranking analysis requires two or more trackers to be analyzed together. Otherwise the function will fail with an error. If you do not have results for more than one tracker, you can obtain results for previous competitions from the [VOT homepage](http://votchallenge.net/index.html).
+ * The official ranking analysis requires the per-frame annotations to be present for all the sequences in the dataset. If this is not true (usually we release all the meta-data after the challenge) then the analysis has to be made on a per-sequence basis.
 
 View and submit the results
 ---------------------------
 
-At the end of the evaluation the toolkit generates a ZIP file containing all the raw results and an overview HTML document of calculated result scores. Note that this requires having ZIP utilities installed on your computer. We strongly encourage you to submit the automatically generated archive so that we can use a script to process a pre-defined structure of the data. Alternatively, the author will have to manually generate the zip file containing the results.
+At the end of the evaluation the toolkit generates a ZIP file containing all the raw results and an overview HTML document of calculated result scores. We strongly encourage you to submit the automatically generated archive so that we can use a script to process a pre-defined structure of the data. Alternatively, the author will have to manually generate the zip file containing the results.
 
 In order to publish the results to the VOT on-line result repository, the ZIP file has to be submitted to the repository maintainers along with a short description of the tracker (consult the on-line instructions at the [VOT website](http://votchallenge.net)).
 
