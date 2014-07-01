@@ -56,7 +56,7 @@ To separate execution on multiple computers more manual work is needed. On each 
 Trajectory format
 -----------------
 
-The stored output of the tracker (the final combined trajectory) is encoded as text file where a region for each frame is encoded as comma-separated list. Currently there are three types of region formats that are supported by the system.
+The stored output of the tracker (the final combined trajectory) is encoded as text file where a region for each frame is encoded as comma-separated list. The absolute coordinates of a region have an origin in the top-left corner of the image with coordinates `0,0`. Currently there are three types of region formats that are supported by the system.
 
  * **Rectangle** - Specified by four values: `left`, `top`, `width`, and `height`.
  * **Polygon** - Specified by even number of at least six values that define points in the polygon (`x` and `y` coordinates).
