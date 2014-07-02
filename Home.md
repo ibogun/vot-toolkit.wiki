@@ -42,7 +42,7 @@ A quick way to get the VOT evaluation up and running requires the steps below. T
  2. Download the toolkit code and place it to an empty _toolkit directory_. Add at least the root directory of the toolkit to the Matlab/Octave search path.
  3. Create a _working directory_ by creating a directory, moving to it in Matlab/Octave shell and executing `vot_initialize`. A working directory is a directory where the toolkit stores the sequences, results and cached data.
  4. Compile one of the sample trackers in the `tracker/examples` subdirectory of the toolkit (in the case of the Matlab example no compilation is necessary).
- 5. Configure the workspace by editing the generated files in working directory (e.g. the `configuration.m` file). Configure your tracker by editing the generated tracker configuration file (the file starts with prefix `tracker_`). For more information about that check the [[Integration|integration]] document.
+ 5. Configure the workspace by editing the generated files in working directory (the `configuration.m` file; usually you just have to check if the experiment stack is correctly set, everything else works by default). Configure your tracker by editing the generated tracker configuration file (the file starts with prefix `tracker_`). For more information about that check the [[Integration|integration]] document.
  6. Test the tracker integration by executing `run_test` script. The first time that the you initialize the environment the script will take a while to execute because it will download the sequence data and compile the native functions.
  7. Run the evaluation by executing `run_experiments`.
 
