@@ -31,7 +31,7 @@ Downloading resources
 
 A snapshot of the toolkit code is available at the VOT website, however, it can also be downloaded from the [official Github repository](https://github.com/vicoslab/vot-toolkit/), where the toolkit is being collaboratively developed.
 
-By default the sequences are automatically downloaded by the toolkit, however, if you have to manually retrieve them check the link to the bundle on the VOT challenge website.
+By default the sequences are automatically downloaded by the toolkit, however, if you have to manually retrieve them check the link to the appropriate sequence bundle on the [VOT challenge website](http://votchallenge.net/).
 
 Set up the toolkit
 ------------------
@@ -40,9 +40,9 @@ A quick way to get the VOT evaluation up and running requires the steps below. T
 
  1. Make sure that you have all the prerequisites (e.g. Matlab or Octave) and that your MEX build environment is set up.
  2. Download the toolkit code and place it to an empty _toolkit directory_. Add at least the root directory of the toolkit to the Matlab/Octave search path.
- 3. Compile one of the sample trackers in the `tracker/examples` subdirectory of the toolkit (in the case of the Matlab example no compilation is necessary).
- 4. Create a _working directory_ by creating a directory, moving to it in Matlab/Octave shell and executing `vot_initialize`. A working directory is a directory where the toolkit stores the sequences, results and cached data.
- 5. Configure the workspace by configuring the generated files in working directory (e.g. the `configuration.m` file). Configure your tracker by setting the generated tracker configuration file. For more information about that check the [[Integration|integration]] document.
+ 3. Create a _working directory_ by creating a directory, moving to it in Matlab/Octave shell and executing `vot_initialize`. A working directory is a directory where the toolkit stores the sequences, results and cached data.
+ 4. Compile one of the sample trackers in the `tracker/examples` subdirectory of the toolkit (in the case of the Matlab example no compilation is necessary).
+ 5. Configure the workspace by editing the generated files in working directory (e.g. the `configuration.m` file). Configure your tracker by editing the generated tracker configuration file (the file starts with prefix `tracker_`). For more information about that check the [[Integration|integration]] document.
  6. Test the tracker integration by executing `run_test` script. The first time that the you initialize the environment the script will take a while to execute because it will download the sequence data and compile the native functions.
  7. Run the evaluation by executing `run_experiments`.
 
@@ -53,9 +53,9 @@ The entire evaluation is currently performed by executing the generated `run_exp
 
 The time required for the evaluation depends on the speed of your tracker. Because of the rigorous testing methodology the entire evaluation can take up to several days. For a more detailed explanation of the testing procedure consult the [[Internals|internals]] guide.
 
-
 Perform result analysis
 -----------------------
+
 The toolkit supports generation of various reports. An example of such report can be found in a generated `run_analysis` script, however, there are few things that you have to take into account before running the analysis:
 
  * Ranking analysis requires two or more trackers to be analyzed together. Otherwise the function will fail with an error. If you do not have results for more than one tracker, you can obtain results for previous competitions from the [VOT homepage](http://votchallenge.net/index.html).
@@ -64,7 +64,7 @@ The toolkit supports generation of various reports. An example of such report ca
 View and submit the results
 ---------------------------
 
-At the end of the evaluation the toolkit generates a ZIP file containing all the raw results and an overview HTML document of calculated result scores. We strongly encourage you to submit the automatically generated archive so that we can use a script to process a pre-defined structure of the data. Alternatively, the author will have to manually generate the zip file containing the results.
+At the end of the evaluation the toolkit generates a ZIP file containing all the raw results and an overview HTML document of calculated result scores. We strongly encourage you to submit the automatically generated archive so that we can use a script to process the data that is organized in a defined structure. Alternatively, the author will have to manually generate the zip file containing the results.
 
 In order to publish the results to the VOT on-line result repository, the ZIP file has to be submitted to the repository maintainers along with a short description of the tracker (consult the on-line instructions at the [VOT website](http://votchallenge.net)).
 
