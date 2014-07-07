@@ -26,7 +26,7 @@ Every time the tracker is run, the toolkit generates a new temporary directory a
 
 * `images.txt` - A text file containing a new-line separated list of absolute file paths. Each line therefore determines an image file on the hard-drive. Images are in JPEG format. Note that no assumptions should be made regarding the names of the files. The only legal order of the images is the one provided in the file.
 
-* `region.txt` - A text file containing four comma-separated values that denote the left,top coordinate of the initial object bounding-box as well as its width and height.
+* `region.txt` - A text file containing comma-separated values that denote the initial region of the object. See [[Internals|internals]] document for more details about the format.
 
 **Output**: In order to consider a tracker execution as successful the tracker has to produce a `output.txt` file before it exits. This file should contain a per-line list of object's regions that correspond to the appropriate frames in the input image sequence. Each region is encoded as a comma-separated list. There are two region formats available, a rectangle (four values) and a polygon (even number of six or more values), for details about both please check out the [[Internals|internals]] document.
 
