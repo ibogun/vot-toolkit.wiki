@@ -21,6 +21,19 @@ In order to utilize newly compiled `traxclient` we need to set global variable s
 Now everything is setup and `camshift` tracker can be evaluated using `run_experiments` command ( will take about 15-20 minutes)
 
 
-## Ubuntu 14.04 LTS
+## Octave 3.8.1
 
 If you see the error containing `md5hash.cpp` and `uint32_t` symbols add the line `#include <stdint.h>` into the file `$TOOLKIT_HOME/utilities/md5hash.cpp` and compile again.
+
+Also, few packages need to be installed:
+
+`pkg install -forge general`
+
+`pkg install -forge control`
+
+`pkg install -forge signal`
+
+`pkg install -forge image`
+
+
+Then add the line `pkg load image` before running `run_experiments`.
