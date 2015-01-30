@@ -19,3 +19,8 @@ to
 In order to utilize newly compiled `traxclient` we need to set global variable specifying where to find it. It can be done by adding `set_global_variable('trax_client', '$TOOLKIT_HOME/trax/build/traxclient');` into `$TOOLKIT_HOME/my_tracker/configure.m`
 
 Now everything is setup and `camshift` tracker can be evaluated using `run_experiments` command ( will take about 15-20 minutes)
+
+
+## Ubuntu 14.04 LTS
+
+If you see the error containing `md5hash.cpp` and `uint32_t` symbols add the line `#include <stdint.h>` into the file `$TOOLKIT_HOME/utilities/md5hash.cpp` and compile again.
